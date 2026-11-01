@@ -1,46 +1,79 @@
-# Personal website
+# 👋 Shaurya Rawat | Personal Portfolio
 
-Frontend-only portfolio. No frameworks, no APIs, no build step — drop it on Vercel.
+### Data Scientist • Data Engineer • GenAI & AI/ML
 
-## Preview locally
+Welcome to my personal portfolio repository!
 
-From this folder, start a local server:
+This project showcases my professional journey, experience, technical expertise, selected projects, and work across Data Science, Data Engineering, AI/ML, and GenAI.
 
-```powershell
+<p align="center">
+  <a href="https://shaurya-rawat-portfolio.vercel.app/">
+    <img src="https://img.shields.io/badge/🌐_VISIT_LIVE_PORTFOLIO-2563EB?style=for-the-badge" />
+  </a>
+  <a href="#-technology-stack">
+    <img src="https://img.shields.io/badge/TECH_STACK-Explore-111827?style=for-the-badge" />
+  </a>
+</p>
+
+---
+
+## 🚀 About the Project
+
+A responsive, frontend-only personal portfolio designed to present my professional profile and work.
+
+- Professional experience and career journey
+- Selected projects and technical implementations
+- Skills and technology stack
+- Education and certifications
+- Contact and professional links
+
+## 🛠️ Technology Stack
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000000?style=flat-square&logo=vercel)
+
+## 💻 Run Locally
+
+```bash
 py -m http.server 5500
 ```
 
-Then open [http://localhost:5500](http://localhost:5500) in your browser. Stop the server with `Ctrl+C`.
+Open http://localhost:5500 in your browser.
 
-Run this if not working in terminal: python -m http.server 5500
-
-If you have Node.js installed, this also works:
+Alternatively:
 
 ```bash
 npx serve .
 ```
 
-You can also open `index.html` directly in a browser, but localhost is closer to how the live site is served.
+## 📁 Project Structure
 
-## Edit your content
+- `index.html` — Portfolio content and structure
+- `script.js` — JavaScript functionality
+- CSS files — Styling and responsive layouts
+- `logos/` — Brand and company assets
 
-Name, role, projects, experience, and links live in `index.html`. The contact email is in both `index.html` and `script.js`.
+## ☁️ Deployment
 
-## Deploy on Vercel
+Deployed using [Vercel](https://vercel.com/).
 
-1. Push this folder to GitHub.
-2. Import the repo at [vercel.com/new](https://vercel.com/new).
-3. Framework preset: **Other** (static files).
-4. Leave build command empty. Output directory can stay blank.
+To deploy your own version:
+1. Fork or clone this repository.
+2. Import the repository into Vercel.
+3. Select **Other** as the framework preset.
+4. Leave the build command empty.
 5. Deploy.
 
-Or drag this folder onto [vercel.com/new](https://vercel.com/new).
+## 📬 Contact
 
+Explore my portfolio for professional information and contact details.
 
-## Convert images to webp before using:
-1. Check if Pillow is installed: python -m pip install Pillow
-2. python -c "from PIL import Image; Image.open('logos/EY logo.png').save('logos/ey logo.webp','WEBP',quality=88,method=6)" 
+---
 
-
-## Contact Message
-1. Use formsfree app for mail integration
+<p align="center">
+  Designed & Developed by <b>Shaurya Rawat</b>
+  <br/>
+  <a href="https://shaurya-rawat-portfolio.vercel.app/">Visit Portfolio ↗</a>
+</p>
