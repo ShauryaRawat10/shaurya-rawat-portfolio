@@ -600,6 +600,16 @@ pathNodes.forEach((node) => {
     workItems.forEach((item) => observer.observe(item));
   }
 
+  workCards.forEach((card) => {
+    const detailsLink = card.querySelector(".project-details-link");
+    if (!detailsLink) return;
+    card.style.cursor = "pointer";
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("a")) return;
+      detailsLink.click();
+    });
+  });
+
   if (reduceMotion.matches || !finePointer.matches) return;
 
   const resetCard = (card) => {

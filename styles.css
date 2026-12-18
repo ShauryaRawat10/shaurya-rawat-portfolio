@@ -306,8 +306,260 @@ h2 {
 }
 
 .work {
+  position: relative;
   margin-top: 2.5rem;
   padding-bottom: 5rem;
+}
+
+.work-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.work-bg {
+  pointer-events: none;
+  position: absolute;
+  inset: -3rem -6%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.work-mesh {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ember) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ember) 14%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 72%);
+  animation: work-mesh-shift 28s linear infinite;
+}
+
+.work-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.55;
+}
+
+.work-orb-a {
+  width: 280px;
+  height: 280px;
+  top: -40px;
+  left: -60px;
+  background: color-mix(in srgb, var(--ember) 32%, transparent);
+  animation: work-orb-drift 16s ease-in-out infinite;
+}
+
+.work-orb-b {
+  width: 340px;
+  height: 340px;
+  right: -80px;
+  top: 28%;
+  background: color-mix(in srgb, var(--moss) 28%, transparent);
+  animation: work-orb-drift 22s ease-in-out infinite reverse;
+}
+
+.work-orb-c {
+  width: 220px;
+  height: 220px;
+  left: 38%;
+  bottom: 4%;
+  background: color-mix(in srgb, #c9a227 26%, transparent);
+  animation: work-orb-drift 18s ease-in-out infinite;
+}
+
+@keyframes work-orb-drift {
+  0%,
+  100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(36px, -28px) scale(1.08); }
+}
+
+@keyframes work-mesh-shift {
+  from { background-position: 0 0; }
+  to { background-position: 48px 48px; }
+}
+
+.work-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+#work .project-timeline-item {
+  display: flex;
+  margin-bottom: 0;
+  height: 100%;
+}
+
+#work .project-index {
+  position: static;
+  display: inline-flex;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+#work .project-index::before {
+  display: none;
+}
+
+#work .project-index span {
+  padding: 0;
+  background: transparent;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+#work .project.project-featured {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.2rem;
+  gap: 0.85rem;
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(#f8f4ec, #f8f4ec) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--ember) 35%, var(--line)), var(--line)) border-box;
+  border: 1px solid transparent;
+  overflow: hidden;
+}
+
+#work .work-card-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+#work .work-card-top .tag {
+  flex: 0 1 auto;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#work .work-card-brands {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+
+#work .project-left-brand,
+#work .project-right-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+#work .project-left-brand img,
+#work .project-right-brand img,
+#work .project-left-brand img.logo-small,
+#work .project-left-brand img.logo-big,
+#work .project-right-brand img.logo-big,
+#work .project-right-brand img.logo-amex,
+#work .project-right-brand img.logo-ukg,
+#work .project-right-brand img.logo-pfizer,
+#work .project-right-brand img.logo-bayer,
+#work .project-right-brand img.logo-peloton {
+  width: auto;
+  max-width: 92px;
+  max-height: 36px;
+  margin: 0;
+  transform: none;
+  object-fit: contain;
+}
+
+#work .work-card-brands-single {
+  justify-content: flex-start;
+}
+
+#work .work-card-brands-single .project-left-brand {
+  display: none;
+}
+
+#work .work-card-brands-single img {
+  max-height: 40px;
+  max-width: 110px;
+}
+
+#work .project-featured .project-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+#work .project-featured .project-title {
+  display: block;
+}
+
+#work .project h3 {
+  font-size: 1.28rem;
+  line-height: 1.18;
+}
+
+#work .project p {
+  margin: 0.65rem 0 0;
+  max-width: none;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#work .work-card-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+#work .work-card-foot .stack {
+  margin: 0;
+  max-width: none;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  display: block;
+  overflow: hidden;
+}
+
+#work .work-card-foot .year {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-bg {
+    inset: -1.5rem -4%;
+  }
 }
 
 .section-head {
@@ -323,6 +575,12 @@ h2 {
   max-width: 16rem;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+@media (min-width: 800px) {
+  .work .aside {
+    display: block;
+  }
 }
 
 .project {
@@ -1369,78 +1627,51 @@ textarea {
        PROJECT CARDS
        ------------------------------------------------------- */
 
-  .project-timeline-item {
-    display: grid !important;
-    grid-template-columns: 36px minmax(0, 1fr) !important;
-    gap: 10px !important;
+  #work .project-timeline-item {
+    display: flex !important;
+    grid-template-columns: none !important;
     width: 100% !important;
   }
 
-  .project-timeline-item>.project.project-featured {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-
+  #work .project.project-featured {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
     width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-
-    padding: 0 !important;
-    margin: 0 !important;
-
-    box-sizing: border-box !important;
-    overflow: hidden !important;
+    padding: 1.1rem 1.05rem 1.15rem !important;
   }
 
-  /* Hide desktop company-logo columns */
+  #work .project-left-brand,
+  #work .project-right-brand {
+    display: flex !important;
+  }
 
-  .project-left-brand,
-  .project-right-brand {
+  #work .work-card-brands-single .project-left-brand {
     display: none !important;
   }
 
-  /* Project content */
-
-  .project-featured .project-main {
-    display: block !important;
-
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-
-    box-sizing: border-box !important;
-
-    padding: 1.25rem 1.1rem 1.4rem !important;
-  }
-
-  .project-featured .project-title {
+  #work .project-featured .project-main {
     display: block !important;
     width: 100% !important;
+    padding: 0 !important;
   }
 
-  .project-featured .project-title h3 {
-    display: block !important;
-
-    width: 100% !important;
-    max-width: none !important;
-
-    margin: 0 0 0.75rem !important;
-
-    font-size: clamp(1.5rem, 7vw, 2rem) !important;
-    line-height: 1.08 !important;
+  #work .project h3 {
+    font-size: 1.22rem !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
   }
 
-  .project-featured .tag {
+  #work .project-featured .tag {
     display: inline-block !important;
-    max-width: 100% !important;
+    max-width: 72% !important;
   }
 
-  .project-featured .project-main p {
+  #work .project-featured .project-main p {
     width: 100% !important;
     max-width: none !important;
-
-    font-size: 0.95rem !important;
-    line-height: 1.6 !important;
-
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
     overflow-wrap: break-word !important;
   }
 
@@ -1557,13 +1788,8 @@ textarea {
     grid-template-columns: 1fr !important;
   }
 
-  .project-timeline-item {
-    grid-template-columns: 30px minmax(0, 1fr) !important;
-    gap: 8px !important;
-  }
-
-  .project-featured .project-main {
-    padding: 1.1rem 1rem 1.25rem !important;
+  #work .project-featured .project-main {
+    padding: 0 !important;
   }
 }
 
@@ -2217,7 +2443,8 @@ textarea {
   transition:
     transform 0.18s cubic-bezier(.2,.75,.2,1),
     box-shadow 0.3s ease,
-    border-color 0.3s ease;
+    border-color 0.3s ease,
+    background 0.3s ease;
   will-change: transform;
 }
 
@@ -2225,13 +2452,13 @@ textarea {
   content: "";
   position: absolute;
   inset: -1px;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   opacity: 0;
   background:
     radial-gradient(
-      360px circle at var(--spot-x) var(--spot-y),
-      color-mix(in srgb, var(--ember) 18%, transparent),
+      280px circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--ember) 22%, transparent),
       transparent 68%
     );
   transition: opacity 0.25s ease;
@@ -2241,7 +2468,7 @@ textarea {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   opacity: 0;
   background: linear-gradient(
@@ -2255,8 +2482,8 @@ textarea {
 
 #work .project-featured:hover,
 #work .project-featured:focus-within {
-  border-color: color-mix(in srgb, var(--ember) 45%, var(--line));
-  box-shadow: 0 28px 60px -30px rgba(23, 21, 18, 0.6);
+  border-color: transparent;
+  box-shadow: 0 28px 50px -28px rgba(23, 21, 18, 0.55);
 }
 
 #work .project-featured:hover::before,
@@ -2273,38 +2500,6 @@ textarea {
 #work .project-featured > * {
   position: relative;
   z-index: 1;
-}
-
-#work .project-index {
-  transition: transform 0.45s cubic-bezier(.2,.75,.2,1), opacity 0.35s ease;
-}
-
-#work .project-timeline-item.is-work-visible .project-index {
-  transform: translateX(0);
-}
-
-#work .project-featured .project-left-brand,
-#work .project-featured .project-main,
-#work .project-featured .project-right-brand {
-  transition: transform 0.45s cubic-bezier(.2,.75,.2,1), opacity 0.45s ease;
-}
-
-#work .project-featured .project-left-brand {
-  transform: translateX(-12px);
-}
-
-#work .project-featured .project-right-brand {
-  transform: translateX(12px);
-}
-
-#work .project-featured .project-main {
-  transform: translateY(10px);
-}
-
-#work .project-timeline-item.is-work-visible .project-featured .project-left-brand,
-#work .project-timeline-item.is-work-visible .project-featured .project-main,
-#work .project-timeline-item.is-work-visible .project-featured .project-right-brand {
-  transform: translate(0, 0);
 }
 
 #work .project-featured .logo-small,
@@ -2324,7 +2519,7 @@ textarea {
 #work .project-featured:hover .logo-pfizer,
 #work .project-featured:hover .logo-bayer,
 #work .project-featured:hover .logo-peloton {
-  transform: translateZ(18px) scale(1.08) rotate(-2deg);
+  transform: scale(1.08) rotate(-2deg);
   filter: saturate(1.08);
 }
 
@@ -2334,7 +2529,7 @@ textarea {
 
 #work .project-featured:hover .tag,
 #work .project-featured:focus-within .tag {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   background-color: color-mix(in srgb, var(--ember) 13%, transparent);
   border-color: color-mix(in srgb, var(--ember) 55%, var(--line));
 }
@@ -2346,20 +2541,19 @@ textarea {
 
 #work .project-featured:hover .year,
 #work .project-featured:focus-within .year {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   color: var(--ember);
 }
 
 #work .project-featured .project-details-link {
-  position: relative;
-  display: inline-block;
-  transition: transform 0.3s cubic-bezier(.2,.75,.2,1), color 0.25s ease;
+  position: static;
+  display: inline;
+  transition: color 0.25s ease;
 }
 
 #work .project-featured:hover .project-details-link,
 #work .project-featured:focus-within .project-details-link {
-  transform: translateX(5px);
-  color: var(--ink);
+  color: var(--ember) !important;
 }
 
 @keyframes work-sheen {
@@ -2379,6 +2573,8 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .work-orb,
+  .work-mesh,
   #work .project-timeline-item,
   #work .project-featured,
   #work .project-featured > *,
@@ -2575,14 +2771,13 @@ textarea {
     position: relative;
     overflow: hidden;
   }
-  
-  /* Top hover line — separate from the spotlight */
-  #work .project-featured .project-main::before {
+
+  #work .project-featured .work-card-top::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
+    top: -1.15rem;
+    left: 12%;
+    right: 12%;
     height: 2px;
     border-radius: 999px;
     background: var(--ember);
@@ -2595,9 +2790,9 @@ textarea {
       transform 0.42s cubic-bezier(.2,.75,.2,1),
       opacity 0.2s ease;
   }
-  
-  #work .project-featured:hover .project-main::before,
-  #work .project-featured:focus-within .project-main::before {
+
+  #work .project-featured:hover .work-card-top::before,
+  #work .project-featured:focus-within .work-card-top::before {
     transform: scaleX(1);
     opacity: 1;
   }
@@ -2795,6 +2990,18 @@ textarea {
   .path-node.is-active .path-work-popover {
     transform: translateY(0);
   }
+}
+
+/* Cognizant — larger logo, Project 09 only */
+#work .project-left-brand img.logo-cognizant {
+  max-width: 200px;
+  max-height: 48px;
+}
+
+/* UKG — smaller logo across its three project cards */
+#work .work-card-brands-single img.logo-ukg {
+  max-width: 40px;
+  max-height: 30px;
 }
 
 @media (max-width: 700px) {
